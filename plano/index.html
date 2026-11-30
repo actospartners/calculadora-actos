@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actos Partners · Do plano ao ato</title>
+<meta name="description" content="Descubra quando o patrimônio que você já construiu poderá trabalhar por você.">
+<meta name="theme-color" content="#152D26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#152D26;--ink:#1E3A32;--cream:#F2EFE8;--paper:#FDFCF9;--gold:#B8914A;--line:#E2DDD2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,Futura,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+.kick{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:400;font-size:clamp(34px,5vw,55px);line-height:1.12;margin:18px 0 22px}
+h1 em{font-style:normal;color:var(--gold)}
+h2{font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.2;margin:14px 0 34px}
+.btn{display:inline-flex;gap:10px;align-items:center;background:var(--gold);color:#1A2E28;border:0;padding:20px 26px;font:600 13px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}
+header{padding:26px 0}header img{height:34px}
+.hero{position:relative;overflow:hidden;padding:30px 0 90px}
+.hero .bg{position:absolute;right:0;top:0;width:55%;height:100%;background:url(hero.webp) center/cover;-webkit-mask-image:linear-gradient(to left,#000 45%,transparent);mask-image:linear-gradient(to left,#000 45%,transparent);opacity:.9}
+.hero .w{position:relative}.hero .txt{max-width:560px}
+.hero p{font-size:15px;max-width:520px;margin-bottom:30px}
+.dark{background:var(--green);color:var(--cream);padding:90px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.item{display:flex;gap:18px;padding:22px 0;border-top:1px solid rgba(242,239,232,.15);font-size:15px}
+.item b{font-weight:400;color:var(--gold);font-size:24px;line-height:1}
+.cream{background:var(--cream);padding:90px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--paper);padding:30px;border-top:2px solid var(--gold)}
+.card b{color:var(--gold);font-size:22px;font-weight:400}
+.card h3{font-weight:500;font-size:20px;margin:12px 0 10px}.card p{font-size:14px}
+.persp{padding:90px 0;text-align:center}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);margin-top:10px;text-align:left}
+.tab{background:#EFECE5;border:0;border-right:1px solid var(--line);border-top:3px solid transparent;padding:18px 12px;font:500 11px Jost,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center}
+.tab span{font-size:22px;color:#D4BC8E;font-weight:400}
+.tab.on{background:#fff;border-top-color:var(--gold)}.tab.on span{color:var(--gold)}
+.panel{display:grid;grid-template-columns:1fr 1.6fr;background:#EFECE5;border:1px solid var(--line);border-top:0;text-align:left}
+.panel .l{padding:30px;border-right:1px solid var(--line)}.panel .l big{display:block;font-size:30px;color:var(--gold)}
+.panel .l small{font-size:12px}.bars{display:flex;gap:6px;margin-top:40px}.bars i{flex:1;height:3px;background:var(--gold)}
+.panel .r{padding:30px}.panel .r h3{font-weight:400;font-size:26px;margin:10px 0}
+.note{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:20px}
+.bio{display:grid;grid-template-columns:380px 1fr;gap:50px;align-items:center}
+.bio img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
+.bio h2{margin:10px 0 8px}.bio .sub{color:var(--gold);font-size:20px;margin-bottom:22px}.bio p{font-size:14px;margin-bottom:14px}
+footer{padding:30px 0;font-size:11px;color:#7B8A84;text-align:center}
+/* quiz */
+#q{position:fixed;inset:0;background:rgba(10,20,17,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#q.on{display:flex}
+.box{background:var(--cream);width:100%;max-width:460px;max-height:92vh;overflow:auto;padding:36px 30px 30px;position:relative;text-align:center}
+.box .x{position:absolute;right:14px;top:10px;background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink)}
+.box h3{font-weight:400;font-size:22px;line-height:1.3;margin:14px 0 22px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #C9C3B6;padding:13px 14px;margin-bottom:9px;font:400 13px Jost,sans-serif;color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--gold)}
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}.nps .opt{text-align:center;padding:12px 0}
+.ends{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.1em;margin-top:6px}
+.back{background:none;border:0;margin-top:12px;font:400 12px Jost,sans-serif;color:#6B7A74;cursor:pointer;text-decoration:underline}
+.box input{display:block;width:100%;padding:14px;border:1px solid #C9C3B6;background:#fff;font:400 14px Jost,sans-serif;margin-bottom:10px}
+.box .btn{width:100%;justify-content:center;margin-top:6px}
+#err{color:#A33;font-size:12px;min-height:16px;margin-top:6px}
+.prog{position:absolute;left:0;bottom:0;height:4px;background:var(--gold);transition:width .3s}
+@media(max-width:760px){.grid,.cards,.bio,.panel{grid-template-columns:1fr}.tabs{grid-template-columns:1fr}.tab{border-right:0;border-bottom:1px solid var(--line)}
+.hero .bg{width:100%;opacity:.18;-webkit-mask-image:none;mask-image:none}.panel .l{border-right:0;border-bottom:1px solid var(--line)}.bio img{max-width:380px}}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1694612332310796');fbq('track','PageView');
+</script>
+</head>
+<body>
+<section class="hero">
+  <div class="bg"></div>
+  <div class="w">
+    <header><img src="logo.png" alt="Actos Partners"></header>
+    <div class="txt">
+      <div class="kick">Para quem ganha bem, já construiu patrimônio e não quer depender do trabalho para sempre</div>
+      <h1>Você construiu patrimônio.<br>Agora precisa saber QUANDO ele poderá <em>trabalhar por você.</em></h1>
+      <p>Talvez você já tenha imóveis, investimentos ou patrimônio dentro da própria empresa. Se você quiser diminuir o ritmo daqui a 10, 15 ou 20 anos, o patrimônio que está construindo hoje sustenta a vida que você quer ter?</p>
+      <button class="btn" data-open>Quero avaliar meu cenário →</button>
+    </div>
+  </div>
+</section>
+
+<section class="dark"><div class="w">
+  <div class="kick">Perfil</div>
+  <h2>Para quem essa análise faz sentido?</h2>
+  <div class="grid">
+    <div class="item"><b>01</b>Para quem já ganha bem e construiu patrimônio, mas sente que deveria estar mais à frente.</div>
+    <div class="item"><b>02</b>Para quem tem dinheiro distribuído entre imóveis, investimentos, empresa ou previdência, mas nunca colocou tudo dentro do mesmo plano.</div>
+    <div class="item"><b>03</b>Para quem ainda depende do próprio trabalho para manter o padrão de vida da família.</div>
+    <div class="item"><b>04</b>Para quem não quer outro assessor oferecendo o produto da semana.</div>
+    <div class="item"><b>05</b>Para quem quer clareza sobre o que precisa acontecer para transformar patrimônio acumulado em liberdade de escolha.</div>
+  </div>
+</div></section>
+
+<section class="cream"><div class="w">
+  <div class="kick">Minitreinamento</div>
+  <h2>O que você vai entender</h2>
+  <div class="cards">
+    <div class="card"><b>01</b><h3>Seu patrimônio tem uma função</h3><p>Não basta saber quanto você acumulou. É preciso entender se o patrimônio está sendo construído para sustentar o padrão de vida que você quer preservar no futuro.</p></div>
+    <div class="card"><b>02</b><h3>Tempo também entra na conta</h3><p>A diferença entre chegar onde quer em 10 anos ou continuar no mesmo ritmo por mais 20 pode estar menos em “achar o melhor investimento” e mais nas decisões que ainda não foram organizadas.</p></div>
+    <div class="card"><b>03</b><h3>Primeiro o plano. Depois os produtos.</h3><p>Imóveis, investimentos, previdência e outras estruturas só fazem sentido depois que existe clareza sobre objetivo, prazo e capacidade financeira.</p></div>
+  </div>
+</div></section>
+
+<section class="persp"><div class="w">
+  <div class="kick">Uma nova perspectiva</div>
+  <h2>O problema talvez não seja o rendimento<br>de um investimento isolado.</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="panel">
+    <div class="l"><big>10 · 15 · 20</big><small>anos construindo patrimônio</small><div class="bars" id="bars"></div></div>
+    <div class="r"><div class="kick" id="et"></div><h3 id="eh"></h3><p id="ep"></p></div>
+  </div>
+  <div class="note">Estrutura antes de qualquer decisão</div>
+</div></section>
+
+<section class="cream"><div class="w bio">
+  <img src="theo.jpg" alt="Théo Rayhan">
+  <div>
+    <div class="kick">Quem conduz</div>
+    <h2>Théo Rayhan</h2>
+    <div class="sub">Primeiro a conta. Depois a decisão.</div>
+    <p>Théo é sócio da Actos Partners. Na Actos, o trabalho começa pelos números de cada pessoa: objetivo, prazo e quanto dá para aportar por mês, antes de falar de qualquer produto.</p>
+    <p>A ideia é simples: mostrar com clareza o caminho entre o patrimônio que você já tem e a vida que você quer ter, sem empurrar o produto da semana.</p>
+    <p>Porque uma boa estratégia patrimonial não começa com uma promessa. Começa com a conta.</p>
+    <button class="btn" data-open>Quero avaliar meu cenário →</button>
+  </div>
+</div></section>
+
+<footer>Actos Partners · As condições dependem de análise individual. Nenhum resultado é garantido.</footer>
+
+<div id="q" role="dialog" aria-modal="true"><div class="box">
+  <button class="x" aria-label="Fechar" onclick="closeQ()">×</button>
+  <div id="qb"></div><div class="prog" id="pg"></div>
+</div></div>
+
+<script>
+var HOOK="https://hook.us2.make.com/6bz86a1natc97u93oig6i35tdai89kbi";
+var ET=[["Ponto de partida","Você pode ter levado 10, 15 ou 20 anos acumulando imóveis e ainda depender do mesmo ciclo:"],
+["Ciclo atual","ganhar → aportar → comprar → alugar → aportar novamente."],
+["O que funciona","Funciona."],
+["O custo do tempo","A questão é quanto TEMPO esse modelo exige para levar você ao patrimônio que realmente deseja."],
+["Nova perspectiva","Quanto patrimônio você precisa, em quanto tempo e quais decisões precisam ser tomadas para chegar lá?"]];
+var tabs=document.getElementById("tabs");
+ET.forEach(function(e,i){var b=document.createElement("button");b.className="tab";b.innerHTML="<span>0"+(i+1)+"</span>"+e[0];b.onclick=function(){etapa(i)};tabs.appendChild(b)});
+function etapa(i){[].forEach.call(tabs.children,function(b,k){b.classList.toggle("on",k==i)});
+ document.getElementById("et").textContent="Etapa 0"+(i+1);document.getElementById("eh").textContent=ET[i][0];document.getElementById("ep").textContent=ET[i][1];
+ document.getElementById("bars").innerHTML=ET.map(function(_,k){return "<i style='opacity:"+(k<=i?1:.25)+"'></i>"}).join("")}
+etapa(0);
+
+var Q=[{t:"Quanto você consegue aportar por mês?",k:"aporte",o:[["Até R$ 2 mil",1500],["De R$ 2 mil a R$ 5 mil",3500],["De R$ 5 mil a R$ 10 mil",7500],["De R$ 10 mil a R$ 15 mil",12500],["De R$ 15 mil a R$ 20 mil",17500],["Acima de R$ 20 mil",20000]]},
+{t:"Qual dessas frases mais descreve sua situação hoje?",k:"situacao",o:["“Construí patrimônio, mas ele está parado ou rendendo pouco.”","“Meu patrimônio está concentrado demais em um só lugar.”","“Já invisto, mas sinto que poderia ter resultados bem melhores.”","“Não tenho tempo para cuidar dos meus investimentos como deveria.”"]},
+{t:"De 0 a 10, o quanto incomoda você sentir que seu patrimônio poderia estar rendendo mais?",k:"nota",nps:1},
+{t:"Se você pudesse colocar o patrimônio que já construiu para trabalhar numa segunda frente, qual seria o primeiro objetivo?",k:"objetivo",o:["Gerar uma renda passiva que reduza minha dependência do trabalho ou do negócio","Diversificar para não ter tudo concentrado em um só lugar","Proteger o patrimônio e estruturar a sucessão para a família","Fazer o patrimônio crescer com mais rentabilidade do que tem hoje","Investir fora do Brasil e dolarizar parte do patrimônio"]}];
+var A={},step=0,qb=document.getElementById("qb");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){document.getElementById("pg").style.width=(step/Q.length*100)+"%";
+ if(step<Q.length){var q=Q[step],h="<div class='kick'>Pergunta "+(step+1)+" de "+Q.length+"</div><h3>"+q.t+"</h3>";
+  if(q.nps){h+="<div class='nps'>";for(var n=0;n<=10;n++)h+="<button class='opt' data-v='"+n+"' aria-label='Nota "+n+" de 10'>"+n+"</button>";h+="</div><div class='ends'><span>POUCO</span><span>MUITO</span></div>"}
+  else q.o.forEach(function(o,i){h+="<button class='opt' data-i='"+i+"'>"+esc(Array.isArray(o)?o[0]:o)+"</button>"});
+  if(step)h+="<button class='back' data-back>Voltar</button>";qb.innerHTML=h}
+ else qb.innerHTML="<div class='kick'>Seus dados</div><h3>Receba o minitreinamento</h3><form id='lead' novalidate>"+
+  "<input id='nome' placeholder='Seu nome completo' autocomplete='name'><input id='email' type='email' placeholder='Seu melhor e-mail' autocomplete='email'>"+
+  "<input id='fone' type='tel' placeholder='Seu WhatsApp com DDD' autocomplete='tel'><input id='site' tabindex='-1' autocomplete='off' style='position:absolute;left:-9999px' aria-hidden='true'>"+
+  "<button class='btn' type='submit'>Quero avaliar meu cenário →</button><div id='err'></div></form><button class='back' data-back>Voltar</button>"}
+qb.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.hasAttribute("data-back")){step--;render();return}
+ var q=Q[step];if(!q)return;
+ if(b.dataset.v!=null)A[q.k]=+b.dataset.v;else if(b.dataset.i!=null){var o=q.o[+b.dataset.i];A[q.k]=Array.isArray(o)?o[0]:o;if(Array.isArray(o))A.aporte_num=o[1]}else return;
+ step++;render()});
+qb.addEventListener("submit",function(e){e.preventDefault();
+ var n=document.getElementById("nome").value.trim(),m=document.getElementById("email").value.trim(),t=document.getElementById("fone").value.replace(/\D/g,""),err=document.getElementById("err");
+ if(document.getElementById("site").value)return;
+ if(n.length<2||!/^\S+@\S+\.\S+$/.test(m)||t.length<10){err.textContent="Confira nome, e-mail e WhatsApp com DDD.";return}
+ err.textContent="";var ap=A.aporte_num||0;
+ try{if(window.fbq)fbq("track","Lead")}catch(x){}
+ try{fetch(HOOK,{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({nome:n,email:m,whatsapp:t,parcela_mensal:A.aporte,aporte:ap,stage_id:(ap>1000?17:18),situacao:A.situacao,nota:A.nota,objetivo:A.objetivo,origem:"lp-plano-theo",quando:new Date().toISOString()})})}catch(x){}
+ setTimeout(function(){location.href="/#obrigado"},400)});
+function openQ(){step=0;A={};render();document.getElementById("q").classList.add("on")}
+function closeQ(){document.getElementById("q").classList.remove("on")}
+document.querySelectorAll("[data-open]").forEach(function(b){b.onclick=openQ});
+document.getElementById("q").addEventListener("click",function(e){if(e.target.id=="q")closeQ()});
+document.addEventListener("keydown",function(e){if(e.key=="Escape")closeQ()});
+</script>
+</body>
+</html>
