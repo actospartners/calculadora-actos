@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Actos Partners · Avaliar meu cenário</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,sans-serif;background:transparent;color:#152b24;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{width:100%;max-width:680px;background:#f0efe8;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.in{padding:40px clamp(20px,8vw,88px) 40px}
+.kick{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:#b88736;text-align:center;margin-bottom:14px}
+h1{font-weight:400;font-size:clamp(23px,4.5vw,30px);line-height:1.15;text-align:center;margin-bottom:28px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #6f857b;padding:17px 15px;margin-bottom:10px;font-weight:500;font-size:14px}
+.opt:hover,.opt:focus-visible{border-color:#152b24;outline:1px solid #152b24}
+.scale{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
+.scale button{aspect-ratio:1;border-radius:6px;color:#fff;font:500 14px 'IBM Plex Mono',monospace;background:#e57b75}
+.scale button.y{background:#e8b733}.scale button.g{background:#6abb33}
+.ends{display:flex;justify-content:space-between;border-top:2px solid #fff;margin-top:14px;padding-top:10px;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#55655d}
+input{display:block;width:100%;font:inherit;font-size:16px;background:#fff;border:1px solid #6f857b;padding:15px;margin-bottom:10px}
+.send{display:block;width:100%;background:#b98737;color:#152b24;font-weight:600;font-size:14px;text-transform:uppercase;padding:19px;margin-top:2px}
+.send:disabled{opacity:.6;cursor:wait}
+.back{margin-top:20px;font-weight:500;font-size:14px}
+.err{color:#a8322a;font-size:14px;margin:4px 0 10px;min-height:1em}
+.bar{height:4px;background:#fff}.bar i{display:block;height:100%;background:#b98737;transition:width .3s}
+.ok{text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="card"><div class="in" id="q" aria-live="polite"></div><div class="bar"><i id="bar"></i></div></div>
+<script>
+// >>> Cole aqui o endereço da sua API (recebe POST com JSON). Vazio = modo de teste, nada é enviado.
+const API_URL = "https://hook.us2.make.com/6bz86a1natc97u93oig6i35tdai89kbi"; // Make: Leads Actos → Pipedrive
+
+const PERGUNTAS = [
+  {id:"aporte", t:"Quanto você consegue aportar por mês?", o:["Até R$ 2 mil","De R$ 2 mil a R$ 5 mil","De R$ 5 mil a R$ 10 mil","De R$ 10 mil a R$ 15 mil","De R$ 15 mil a R$ 20 mil","Acima de R$ 20 mil"]},
+  {id:"situacao", t:"Qual dessas frases mais descreve sua situação hoje?", o:["Construí patrimônio, mas ele está parado ou rendendo pouco.","Meu patrimônio está concentrado demais em um só lugar.","Já invisto, mas sinto que poderia ter resultados bem melhores.","Não tenho tempo para cuidar dos meus investimentos como deveria."], aspas:true},
+  {id:"incomodo", t:"De 0 a 10, o quanto incomoda você sentir que seu patrimônio poderia estar rendendo mais?", escala:true},
+  {id:"objetivo", t:"Se você pudesse colocar o patrimônio que já construiu para trabalhar numa segunda frente, qual seria o primeiro objetivo que gostaria de atingir?", o:["Gerar uma renda passiva que reduza minha dependência do trabalho ou do negócio","Diversificar para não ter tudo concentrado em um só lugar","Proteger o patrimônio e estruturar a sucessão para a família","Fazer o patrimônio crescer com mais rentabilidade do que tem hoje","Investir fora do Brasil e dolarizar parte do patrimônio"]}
+];
+
+const respostas = {}, contato = {nome:"", email:"", whatsapp:""};
+const box = document.getElementById("q");
+let passo = 0;
+
+function el(tag, props, ...filhos){
+  const e = Object.assign(document.createElement(tag), props || {});
+  e.append(...filhos);
+  return e;
+}
+function responder(id, valor){ respostas[id] = valor; passo++; tela(); }
+
+function tela(){
+  const p = PERGUNTAS[passo];
+  document.getElementById("bar").style.width = ((passo + 1) / (PERGUNTAS.length + 1) * 100) + "%";
+  box.replaceChildren(
+    el("div", {className:"kick"}, p ? `Pergunta ${passo + 1} de ${PERGUNTAS.length}` : "Seus dados"),
+    el("h1", {}, p ? p.t : "Receba o minitreinamento")
+  );
+  if (p && p.escala) {
+    const s = el("div", {className:"scale"});
+    for (let n = 0; n <= 10; n++) s.append(el("button", {type:"button", className: n >= 9 ? "g" : n >= 7 ? "y" : "", onclick:() => responder(p.id, n)}, String(n)));
+    box.append(s, el("div", {className:"ends"}, el("span", {}, "POUCO"), el("span", {}, "MUITO")));
+  } else if (p) {
+    p.o.forEach(o => box.append(el("button", {type:"button", className:"opt", onclick:() => responder(p.id, o)}, p.aspas ? `"${o}"` : o)));
+  } else {
+    formulario();
+  }
+  if (passo) box.append(el("button", {type:"button", className:"back", onclick:() => { passo--; tela(); }}, "← Voltar"));
+}
+
+function formulario(){
+  const campo = (name, placeholder, type, autocomplete) =>
+    el("input", {name, placeholder, type, autocomplete, required:true, value:contato[name], ariaLabel:placeholder, oninput(){ contato[name] = this.value; }});
+  const erro = el("div", {className:"err", role:"alert"});
+  const botao = el("button", {type:"submit", className:"send"}, "Quero avaliar meu cenário →");
+  const f = el("form", {noValidate:true},
+    campo("nome", "Seu nome completo", "text", "name"),
+    campo("email", "Seu melhor e-mail", "email", "email"),
+    campo("whatsapp", "Seu WhatsApp com DDD", "tel", "tel"),
+    erro, botao);
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    let fone = contato.whatsapp.replace(/\D/g, "");
+    if (fone.length > 11 && fone.startsWith("55")) fone = fone.slice(2);
+    if (contato.nome.trim().length < 3) return erro.textContent = "Digite seu nome completo.";
+    if (!/^\S+@\S+\.\S+$/.test(contato.email.trim())) return erro.textContent = "Confira o e-mail.";
+    if (fone.length < 10 || fone.length > 11) return erro.textContent = "Digite o WhatsApp com DDD.";
+    erro.textContent = "";
+    botao.disabled = true;
+    try {
+      await enviar({
+        ...respostas,
+        nome: contato.nome.trim(),
+        email: contato.email.trim().toLowerCase(),
+        whatsapp: "55" + fone,
+        pagina: location.origin + location.pathname,
+        utm: Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith("utm_"))),
+        enviadoEm: new Date().toISOString()
+      });
+      fim();
+    } catch (e) {
+      console.error(e);
+      erro.textContent = "Não conseguimos enviar. Tente de novo.";
+      botao.disabled = false;
+    }
+  };
+  box.append(f);
+}
+
+async function enviar(dados){
+  if (!API_URL) { console.log("MODO DE TESTE, nada enviado:", dados); return; }
+  // Chave secreta nunca fica aqui: a API_URL deve ser o seu servidor/webhook, que guarda a chave.
+  // Mesmos campos das outras páginas, para o cenário do Make ler sem mudança.
+  const ap = [1500,3500,7500,12500,17500,20000][PERGUNTAS[0].o.indexOf(dados.aporte)] || 0;
+  const lead = {nome:dados.nome, email:dados.email, whatsapp:dados.whatsapp, parcela_mensal:dados.aporte, aporte:ap, stage_id: ap > 1000 ? 17 : 18,
+    situacao:dados.situacao, nota:dados.incomodo, objetivo:dados.objetivo, origem:"lp-everton-copia", quando:dados.enviadoEm, pagina:dados.pagina, utm:dados.utm};
+  const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(lead), keepalive:true});
+  if (!r.ok) throw new Error("API respondeu " + r.status);
+}
+
+function fim(){
+  document.getElementById("bar").style.width = "100%";
+  box.replaceChildren(
+    el("div", {className:"kick"}, "Pronto"),
+    el("h1", {}, "Recebemos seus dados."),
+    el("p", {className:"ok"}, API_URL ? "Em breve entramos em contato pelo WhatsApp." : "Modo de teste: nada foi enviado. Configure a API_URL.")
+  );
+}
+
+tela();
+</script>
+</body>
+</html>
