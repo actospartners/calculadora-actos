@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de Tier de Clientes — Actos Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#10241F;--menta:#D6E8D6;--branco:#F2EFE8;--salvia:#B9C9B8;--dest:#2A6C58;--ouro:#B89B62;--txt:#3C524B;--linha:rgba(16,36,31,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--branco);font-family:'Jost',sans-serif;font-weight:300;color:var(--txt);font-size:15px;line-height:1.5}
+header{background:var(--verde);color:var(--branco);padding:44px 6vw 40px}
+header .k{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--salvia)}
+header h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:46px;line-height:1.05;margin:10px 0 8px}
+header h1 i{color:var(--menta)}
+header p{color:var(--salvia);max-width:640px}
+.wrap{display:grid;grid-template-columns:1fr 380px;gap:32px;padding:36px 6vw 80px;align-items:start}
+.sec{background:#fff;border-top:1px solid var(--ouro);padding:26px 28px 28px;margin-bottom:20px}
+.sec h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28px;color:var(--verde)}
+.sec h2 span{font-style:italic;color:var(--ouro);margin-right:10px}
+.sec .d{font-size:13.5px;color:#6B7D77;margin:2px 0 18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+label{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dest);font-weight:500;margin-bottom:6px}
+label b{color:var(--ouro);font-weight:500}
+input,select,textarea{width:100%;font:inherit;color:var(--verde);background:var(--branco);border:1px solid var(--linha);padding:10px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--dest)}
+textarea{min-height:70px;resize:vertical}
+.full{grid-column:1/-1}
+.calcs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.calcs div{background:var(--menta);padding:14px 16px}
+.calcs span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dest)}
+.calcs strong{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;color:var(--verde)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:13.5px;background:var(--branco);color:var(--txt);border:1px solid var(--linha);padding:7px 13px;cursor:pointer}
+.chips button.on{background:var(--verde);color:var(--branco);border-color:var(--verde)}
+.yn{display:flex;gap:8px}
+.side{position:sticky;top:24px}
+.res{background:var(--verde);color:var(--branco);padding:28px}
+.res .k{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--salvia)}
+.res .tier{font-family:'Cormorant Garamond',serif;font-size:52px;line-height:1;margin:12px 0 4px}
+.res .tier i{color:var(--menta)}
+.res .sc{font-size:14px;color:var(--salvia)}
+.res .bars{margin:22px 0 6px}
+.res .bar{margin-top:12px;font-size:13px;color:var(--salvia)}
+.res .bar div{display:flex;justify-content:space-between}
+.res .bar .t{height:4px;background:#173029;margin-top:5px}
+.res .bar .t i{display:block;height:4px;background:var(--menta)}
+.res .acao{margin-top:20px;padding-top:16px;border-top:1px solid rgba(185,201,184,.3);font-size:14px;color:var(--branco)}
+.res .acao b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:21px;color:var(--menta);margin-bottom:4px}
+.miss{font-size:13px;color:var(--salvia);margin-top:14px}
+.btns{display:grid;gap:8px;margin-top:14px}
+.btn{font:inherit;font-weight:500;letter-spacing:.06em;padding:12px;border:1px solid var(--verde);background:var(--verde);color:var(--branco);cursor:pointer}
+.btn.alt{background:transparent;color:var(--verde)}
+.btn:disabled{opacity:.4;cursor:default}
+.res .btn{background:var(--menta);color:var(--verde);border-color:var(--menta)}
+.res .btn.alt{background:transparent;color:var(--branco);border-color:rgba(185,201,184,.5)}
+.tiers{margin-top:20px;background:#fff;border-top:1px solid var(--ouro);padding:20px 22px;font-size:13.5px}
+.tiers h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:21px;color:var(--verde);margin-bottom:8px}
+.tiers p{padding:6px 0;border-bottom:1px solid var(--linha)}
+.tiers p b{color:var(--verde);font-weight:500}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--verde);color:var(--branco);padding:10px 18px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{position:static}.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="k">Actos Partners · Ferramenta interna</p>
+<h1>Calculadora de <i>tier de clientes</i></h1>
+<div style="margin-bottom:14px"><select id="preset" style="max-width:320px;background:#173029;color:#F2EFE8;border-color:#2A6C58"><option value="">Carregar cliente salvo</option></select> <input id="pw" type="password" placeholder="Senha dos clientes salvos" style="max-width:240px;background:#173029;color:#F2EFE8;border-color:#2A6C58"> <button class="btn" id="unlock" style="border-color:#2A6C58;background:#2A6C58">Abrir</button></div><p>Classifique o cliente depois do fechamento pelo potencial de relacionamento: capacidade de aporte, patrimônio, novas aquisições e indicações.</p>
+</header>
+
+<div class="wrap">
+<main>
+
+<div class="sec"><h2><span>i</span>Dados do cliente</h2><p class="d">Informações do cliente e do fechamento.</p>
+<div class="g2">
+<div><label>Nome do cliente <b>*</b></label><input id="nome" placeholder="Ex.: Ana e João"></div>
+<div><label>Closer responsável <b>*</b></label><input id="closer" placeholder="Ex.: Luan"></div>
+<div><label>Data do fechamento</label><input id="data" type="date"></div>
+<div><label>Valor total em cartas</label><input id="cartas" class="m" placeholder="R$ 0"></div>
+<div><label>Aporte mensal das cartas <b>*</b></label><input id="parcela" class="m" placeholder="R$ 0"></div>
+<div><label>Estratégia escolhida <b>*</b></label><select id="vert"><option value="">Selecione</option><option>Alavancagem para imóveis de renda</option><option>Diluição de cotas e venda</option><option>Aquisição de imóvel próprio</option><option>Holding e sucessão</option><option>Capital para a empresa</option></select></div>
+</div></div>
+
+<div class="sec"><h2><span>ii</span>Capacidade de aporte</h2><p class="d">O comprometimento e o saldo são calculados sozinhos.</p>
+<div class="g2">
+<div><label>Aporte mensal disponível <b>*</b></label><input id="aporte" class="m" placeholder="R$ 0"></div>
+<div><label>Aporte mensal das cartas</label><input id="parcela2" disabled placeholder="Preenchido acima"></div>
+</div>
+<div class="calcs"><div><span>Percentual comprometido</span><strong id="pct">—</strong></div><div><span>Saldo mensal livre</span><strong id="saldo">—</strong></div></div>
+</div>
+
+<div class="sec"><h2><span>iii</span>Patrimônio</h2><p class="d">Patrimônio líquido, distribuição e imobilização.</p>
+<div class="g2">
+<div><label>Patrimônio líquido estimado <b>*</b></label><input id="pl" class="m" placeholder="R$ 0"></div>
+<div><label>Patrimônio imobilizado</label><select id="imob"><option value="">Selecione</option><option>Até 25%</option><option>25% a 50%</option><option>50% a 75%</option><option>Mais de 75%</option></select></div>
+<div class="full"><label>Distribuição do patrimônio</label><div class="chips" data-g="dist"><button>Renda fixa</button><button>Fundos imobiliários</button><button>Imóveis</button><button>Empresa própria</button><button>Caixa na PJ</button><button>Ações</button><button>Previdência</button><button>Veículos</button><button>Terrenos</button><button>Outros</button></div></div>
+<div class="full"><label>Observações sobre o patrimônio</label><textarea id="obsPat" placeholder="Ex.: R$ 200 mil parados em conta"></textarea></div>
+</div></div>
+
+<div class="sec"><h2><span>iv</span>Perfil profissional</h2><p class="d">Profissão, renda e potencial de rede.</p>
+<div class="g2">
+<div><label>Profissão <b>*</b></label><input id="prof" placeholder="Ex.: Médica"></div>
+<div><label>Fonte de renda principal <b>*</b></label><select id="fonte"><option value="">Selecione</option><option value="15">Sócio de empresa</option><option value="12">Profissional liberal</option><option value="12">Investidor ou rentista</option><option value="8">CLT de alta renda</option><option value="6">Servidor público</option><option value="4">Outra</option></select></div>
+<div><label>Renda mensal da família</label><select id="renda"><option value="">Selecione</option><option value="0">Até R$ 30 mil</option><option value="2">R$ 30 a 60 mil</option><option value="4">R$ 60 a 100 mil</option><option value="5">Mais de R$ 100 mil</option></select></div>
+<div><label>Potencial de indicação <b>*</b></label><select id="ind"><option value="">Selecione</option><option value="15">Alto: rede forte e já indicou</option><option value="9">Médio: tem rede, não indicou</option><option value="3">Baixo</option></select></div>
+</div></div>
+
+<div class="sec"><h2><span>v</span>Família</h2><p class="d">Estrutura familiar e visão de patrimônio.</p>
+<div class="g2">
+<div><label>Tem filhos?</label><div class="chips yn" data-g="filhos" data-one="1"><button>Sim</button><button>Não</button></div></div>
+<div><label>Filhos e idades</label><input id="idades" placeholder="Ex.: 2 meninas, 6 e 9 anos"></div>
+<div class="full"><label>Objetivo para a família</label><select id="fam"><option value="">Selecione</option><option>Sucessão organizada</option><option>Educação dos filhos</option><option>Proteção da família</option><option>Ainda não pensou nisso</option></select></div>
+</div></div>
+
+<div class="sec"><h2><span>vi</span>Objetivos</h2><p class="d">O que o cliente quer construir e o quanto isso está claro.</p>
+<div class="g2">
+<div class="full"><label>Objetivos de vida</label><div class="chips" data-g="intang"><button>Segurança financeira</button><button>Liberdade financeira</button><button>Aposentadoria</button><button>Sucessão patrimonial</button><button>Proteção da família</button><button>Renda passiva</button><button>Diversificação</button><button>Menos tempo cuidando de dinheiro</button></div></div>
+<div class="full"><label>Próximas aquisições</label><div class="chips" data-g="mat"><button>Imóvel para morar</button><button>Imóvel para renda</button><button>Sala comercial</button><button>Terreno</button><button>Construção</button><button>Expansão da empresa</button><button>Holding</button><button>Veículo</button><button>Outros</button></div></div>
+<div><label>Clareza dos objetivos <b>*</b></label><select id="clar"><option value="">Selecione</option><option value="10">Alta: sabe o quê, quanto e quando</option><option value="6">Média: sabe o quê, não o quando</option><option value="2">Baixa: ainda explorando</option></select></div>
+</div></div>
+
+</main>
+
+<aside class="side">
+<div class="res">
+<p class="k" id="rk">Aguardando cálculo</p>
+<p class="tier" id="tier">—</p>
+<p class="sc" id="sc">Preencha os campos com * e clique em Calcular tier.</p>
+<div class="bars" id="bars"></div>
+<div class="acao" id="acao" style="display:none"></div>
+<p class="miss" id="miss"></p>
+<div class="btns"><button class="btn" id="calc">Calcular tier</button><button class="btn alt" id="copy" disabled>Copiar resumo para o CS</button><button class="btn alt" id="clear">Limpar</button></div>
+</div>
+<div class="tiers"><h3>Como o score é montado</h3>
+<p><b>Capacidade de expansão</b> · até 25 pontos: quanto sobra do aporte depois das cartas</p>
+<p><b>Patrimônio</b> · até 25 pontos: patrimônio líquido estimado</p>
+<p><b>Perfil e renda</b> · até 20 pontos: fonte e faixa de renda</p>
+<p><b>Indicação</b> · até 15 pontos</p>
+<p><b>Objetivos</b> · até 15 pontos: clareza e próximas aquisições</p>
+<p><b>Tier 1</b> 75+ · <b>Tier 2</b> 55 a 74 · <b>Tier 3</b> 35 a 54 · <b>Tier 4</b> até 34</p>
+</div>
+</aside>
+</div>
+<div class="toast" id="toast">Resumo copiado</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=s=>Number(String(s||'').replace(/\D/g,''))/100;
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+document.querySelectorAll('input.m').forEach(el=>el.addEventListener('input',()=>{const d=el.value.replace(/\D/g,'');el.value=d?(Number(d)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'';upd()}));
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;if(g.dataset.one)g.querySelectorAll('button').forEach(b=>b!==e.target&&b.classList.remove('on'));e.target.classList.toggle('on')}));
+const chips=g=>[...document.querySelectorAll(`[data-g="${g}"] button.on`)].map(b=>b.textContent);
+const selTxt=id=>{const s=$(id);return s.value?s.options[s.selectedIndex].text:''};
+function upd(){const a=num($('aporte').value),p=num($('parcela').value);$('parcela2').value=$('parcela').value;
+ if(a&&p){$('pct').textContent=Math.round(p/a*100)+'%';$('saldo').textContent=brl(a-p)}else{$('pct').textContent='—';$('saldo').textContent='—'}}
+const req=[['nome','Nome do cliente'],['closer','Closer'],['parcela','Aporte das cartas'],['vert','Estratégia'],['aporte','Aporte disponível'],['pl','Patrimônio líquido'],['prof','Profissão'],['fonte','Fonte de renda'],['ind','Potencial de indicação'],['clar','Clareza dos objetivos']];
+const TIERS=[[75,'Tier 1','Private','Prioridade máxima. Farmer dedicado, reunião mensal, holding e sucessão no radar e nova carta a cada 6 meses.'],[55,'Tier 2','Expansão','Alto potencial de nova aquisição. Reunião a cada 2 meses e proposta de expansão quando o saldo livre permitir.'],[35,'Tier 3','Desenvolvimento','Acompanhar a estratégia contratada, educar sobre os próximos passos e revisar o perfil em 6 meses.'],[0,'Tier 4','Base','Atendimento padrão. Foco em contemplação e experiência; pedir indicação após a primeira contemplação.']];
+let last=null;
+function calc(){const miss=req.filter(([id])=>!$(id).value.trim()).map(r=>r[1]);
+ $('miss').textContent=miss.length?'Faltam: '+miss.join(', ')+'.':'';if(miss.length)return;
+ const a=num($('aporte').value),p=num($('parcela').value),pl=num($('pl').value),saldo=a-p;
+ const cap=saldo<=0?0:saldo>=p?25:saldo>=p*.5?18:10;
+ const pat=pl>=10e6?25:pl>=3e6?20:pl>=1e6?14:pl>=3e5?8:3;
+ const perf=Math.min(20,Number($('fonte').value)+Number($('renda').value||0));
+ const ind=Number($('ind').value);
+ const nm=chips('mat').length;const obj=Number($('clar').value)+(nm>=2?5:nm===1?3:0);
+ const score=cap+pat+perf+ind+obj;const t=TIERS.find(x=>score>=x[0]);
+ last={score,t,parts:[['Capacidade de expansão',cap,25],['Patrimônio',pat,25],['Perfil e renda',perf,20],['Indicação',ind,15],['Objetivos',obj,15]],a,p,saldo,pl};
+ $('rk').textContent='Resultado';$('tier').innerHTML=t[1]+' · <i>'+t[2]+'</i>';$('sc').textContent='Score de '+score+' em 100';
+ $('bars').innerHTML=last.parts.map(([n,v,m])=>`<div class="bar"><div><span>${n}</span><span>${v}/${m}</span></div><div class="t"><i style="width:${v/m*100}%"></i></div></div>`).join('');
+ $('acao').style.display='block';$('acao').innerHTML='<b>Próximo passo do CS</b>'+t[3];$('copy').disabled=false}
+function resumo(){const L=last;return [`RESUMO PARA O CS · ACTOS PARTNERS`,`Cliente: ${$('nome').value}`,`Closer: ${$('closer').value}${$('data').value?' · Fechamento: '+$('data').value.split('-').reverse().join('/'):''}`,``,`${L.t[1]} (${L.t[2]}) · Score ${L.score}/100`,...L.parts.map(([n,v,m])=>`- ${n}: ${v}/${m}`),``,`Estratégia: ${$('vert').value}`,$('cartas').value?`Valor em cartas: ${$('cartas').value}`:'',`Aporte das cartas: ${brl(L.p)} · Aporte disponível: ${brl(L.a)} · Saldo livre: ${brl(L.saldo)} (${Math.round(L.p/L.a*100)}% comprometido)`,`Patrimônio líquido: ${brl(L.pl)}${$('imob').value?' · Imobilizado: '+$('imob').value:''}`,chips('dist').length?`Distribuição: ${chips('dist').join(', ')}`:'',$('obsPat').value?`Obs.: ${$('obsPat').value}`:'',`Profissão: ${$('prof').value} · Renda: ${selTxt('fonte')}${$('renda').value?', '+selTxt('renda'):''}`,`Indicação: ${selTxt('ind')}`,`Filhos: ${chips('filhos')[0]||'não informado'}${$('idades').value?' ('+$('idades').value+')':''}${$('fam').value?' · '+$('fam').value:''}`,chips('intang').length?`Objetivos de vida: ${chips('intang').join(', ')}`:'',chips('mat').length?`Próximas aquisições: ${chips('mat').join(', ')}`:'',`Clareza: ${selTxt('clar')}`,``,`Próximo passo: ${L.t[3]}`].filter((x,i,arr)=>x!==''||arr[i-1]!=='').join('\n')}
+$('calc').onclick=calc;
+$('copy').onclick=()=>{const txt=resumo();const done=()=>{$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1800)};
+ if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done,()=>fb(txt,done));else fb(txt,done)};
+function fb(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
+$('clear').onclick=()=>{document.querySelectorAll('input,select,textarea').forEach(e=>e.value='');document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('on'));upd();last=null;
+ $('rk').textContent='Aguardando cálculo';$('tier').textContent='—';$('sc').textContent='Preencha os campos com * e clique em Calcular tier.';$('bars').innerHTML='';$('acao').style.display='none';$('miss').textContent='';$('copy').disabled=true};
+const PRESETS={};
+const ENC=["5ni4hBZu10Bp5QS8+2XBEg==","0bRQBQL9i8NKsIay","he6meoQZoRCswJc1b37lQG2CehG2m3uwmVZL9RQxRhtaw1H6XbnhKzwsYmQv2Dj0syCVcR7vMzcELEYM0hg4drJTrGjD5FQ6rSUHyk8zzV4U8D9nwEZFVlPsiU9PGzmI0ZZS0fWu4/cAFPOSLsWc16JCpvuJehOSCuymoRAcef4HPQUZjcNkjcKPmM/LqcQZnI+qcuEo0UnGHfGddMtD3TChiTzZ4RUV5m1XB+wQ0kQEAiTfyG47GDsqNxuQvKKMj1rSIsA/dNaZp8kLBTNvctwHYqPz8YY7/R/kJj1t5jFOTI5unGyMdo4CROKJ+3YQPXXBLQuPaNKJe48pUzKk/Dc3gU/BCNPAr1Xpqz0sxZAizWZIh3tKWE/CgzkBXYBkf79qOXbVEoLLFmxhJaOH67yKQ+3MCdBshUSNkLJ2pNt442aeuKPSsmiclL3P9P9Bu62Ui2b7DqDjvifvl1KrXFf2NXj0brbF98EP8QR9rJFi3YmtxvZUvCh/dkzR37Gc5KO0mGurX25x6oEJXcUtZQnOXhsN1CjN8fAvkuXFpeikqrAANKa0TUyt3QFEXgW0XKZHjcV6F46PxUcwan/pqzUsZfrPhM5t1EpF8FZ+9AIIlKLJRSm1/YnupByJQHqf+mjIwCZr0A5LnTfScoatME2di1bG6DaNKn+DzyE44RljhooBEcUTB5dNwW2tsaHwAcod7jkmjm1UBqcfKSLtZEylXDDUuLTQsJMdHnmblz8TOarkvXKNYx/l75Aon7es9kcAwd6ehAJIKbueCuEPgK4cnrxUJACSvhHyxjWa6ly7XzZv4R8yTogHahu/IqyfvXLEgBZVcq2q5Uc5HnM5ZbVshRavqhgzdgZ/NRPw6AlU7Z1KCdlguaper+1IrbJGAVeIKne8u6X3kUYS4pNPef8Ppa0shtWuIHDxQVD7Z19tA0GxLRS/Hg0RfLC2nuiwgMIlV/sI1F7x5+Rz8ex9QKmClkEZDuAQF9P3kyi0rtOjKDpPjdluICRUb9sY+mB820nqvrDBlCBFc74NLgmt/MOpRPvnCc1gSShEv5h+8DBN/dPjZZJV0RdjBAq3zOmVmUU8d1oFSVgmjf2VPMSUGcOsA9yd3/FRVNpHuEGomuVx0Z2LzZeNzObRItONZI3CiCS/Iqt6E5CXIgHnLNxp9mdmTz3JmhKF6ZchTOm+ovYEHeDaHVWv/YoXdjg2OwU8NpXGw1aUswQ+pSAHom+PuNlbVuexBzf3nocaXB4G3a75I4+4/VpY9VhE/fUdSNL3op2bMvC3Ta6ACvQxjyyVNX/PFNYTQSV0eM0ZMEjJOCuWu1Ls5TnahGQ2hoftR6qRVcdHaagUZv/NKvi8aO0iFX/EGy4WmnNVGfyHeSuytMYW"];
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlock(pw){const[s,iv,ct]=ENC.map(b64);const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct)))}
+function setSel(id,txt){const s=$(id);const o=[...s.options].find(o=>o.text===txt);s.value=o?o.value:'';if(o)s.selectedIndex=o.index}
+function load(name){const P=PRESETS[name];if(!P)return;$('clear').onclick();
+ ['nome','closer','data','obsPat','prof','idades'].forEach(k=>$(k).value=P[k]||'');
+ ['cartas','parcela','aporte','pl'].forEach(k=>{$(k).value=P[k]?(Number(P[k])/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):''});
+ ['vert','imob','fonte','renda','ind','fam','clar'].forEach(k=>P[k]&&setSel(k,P[k]));
+ Object.entries(P.chips).forEach(([g,arr])=>document.querySelectorAll(`[data-g="${g}"] button`).forEach(b=>{if(arr.includes(b.textContent))b.classList.add('on')}));
+ upd();calc();$("preset").value=name}
+const ps=$('preset');ps.onchange=()=>ps.value&&load(ps.value);
+$('unlock').onclick=async()=>{try{Object.assign(PRESETS,await unlock($('pw').value.trim()))}catch(e){$('pw').value='';$('pw').placeholder='Senha incorreta';return}
+ Object.keys(PRESETS).forEach(n=>ps.add(new Option(n,n)));const n=Object.keys(PRESETS)[0];$('pw').style.display=$('unlock').style.display='none';ps.value=n;load(n)};
+$('pw').onkeydown=e=>e.key==='Enter'&&$('unlock').click();
+</script>
+</body>
+</html>
